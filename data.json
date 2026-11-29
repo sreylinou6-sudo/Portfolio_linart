@@ -12,8 +12,14 @@
     { "name": "CSS", "level": "50%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
     { "name": "JavaScript", "level": "40%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
     { "name": "React.js", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-    { "name": "Bootstrap", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
-    { "name": "Laravel", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" }
+    { "name": "Tailwind", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwind/tailwind-original.svg" },
+    { "name": "Boostrap", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/Boostrap/Boostrap-original.svg"},
+    { "name": "Laravel", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" },
+    { "name": "PHP", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"},
+    { "name": "MySQL", "level": "40%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"},
+    { "name": "Figma", "level": "50%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"},
+    { "name": "Java", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"},
+    { "name": "XML", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xml/xml-original.svg"}
   ],
   "projects": [
     {
@@ -44,11 +50,11 @@
       "github": "https://github.com/sreylinou6-sudo/Smart_Tourism_Website.git"
     },
     {
-      "title": "Note App with Android Studio",
+      "title": "Note App with Android Studio + API",
       "tag": "Mobile App",
       "image": "/image/NoteApp.png",
       "description": "A simple note-taking app built with Android Studio.",
-      "tech": ["Java", "XML"],
+      "tech": ["Java", "XML", "PHP"],
       "demo": "#",
       "github": "https://github.com/sreylinou6-sudo/NoteApp_Android.git"
     }  

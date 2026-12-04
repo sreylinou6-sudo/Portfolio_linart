@@ -12,8 +12,8 @@
     { "name": "CSS", "level": "50%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
     { "name": "JavaScript", "level": "40%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
     { "name": "React.js", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-    { "name": "Tailwind", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwind/tailwind-original.svg" },
-    { "name": "Boostrap", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/Boostrap/Boostrap-original.svg"},
+    { "name": "Tailwind CSS", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" },
+    { "name": "Bootstrap", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"},
     { "name": "Laravel", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" },
     { "name": "PHP", "level": "30%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"},
     { "name": "MySQL", "level": "40%", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"},
@@ -24,12 +24,12 @@
   "projects": [
     {
       "title": "CMS Project",
-      "tag": "Web Appilication",
+      "tag": "Web Application",
       "image": "/image/cms_project.png",
       "description": "Modern shopping experience with responsive design and smooth UX.",
       "tech": ["PHP", "Bootstrap", "MySQL"],
       "demo": "#",
-      "github": "https://github.com/sreylinou6-sudo/CMS_Project.git"
+      "github": "#"
     },
     {
       "title": "Personal Portfolio",
@@ -43,7 +43,7 @@
     {
       "title": "Smart Tourism Website",
       "tag": "Website",
-      "image": "/image/STS_Poster.png",
+      "image": "/image/tourism.png",
       "description": "Responsive developer website with dark/light mode and can change language.",
       "tech": ["React.js", "CSS"],
       "demo": "https://smart-tourism-rho.vercel.app/",

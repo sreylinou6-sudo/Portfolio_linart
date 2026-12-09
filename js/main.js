@@ -125,7 +125,10 @@
 
         paintThemeButton();
         restartType();
-        if (portfolioData) renderProjects(portfolioData.projects);
+        if (portfolioData) {
+            renderSkills(portfolioData.skills);
+            renderProjects(portfolioData.projects);
+        }
     }
     languageToggle.addEventListener("click", () => setLanguage(lang === "en" ? "kh" : "en"));
 
@@ -175,24 +178,81 @@
     let portfolioData = null;
     let activeSkillFilter = "all";
 
+    const skillCategories = [
+        {
+            key: "frontend",
+            icon: "fa-solid fa-palette",
+            en: "Frontend & Design",
+            kh: "Frontend និងរចនា",
+            desc_en: "Responsive interfaces, UI frameworks & design systems",
+            desc_kh: "ចំណុចប្រទាក់ឆ្លើយតបគ្រប់ឧបករណ៍ និងការរចនា UX/UI",
+        },
+        {
+            key: "backend",
+            icon: "fa-solid fa-server",
+            en: "Backend & Mobile",
+            kh: "Backend និងទូរស័ព្ទ",
+            desc_en: "APIs, server architecture & cross-platform mobile apps",
+            desc_kh: "REST APIs ប្រព័ន្ធ Server និងកម្មវិធីទូរស័ព្ទ",
+        },
+        {
+            key: "devops",
+            icon: "fa-solid fa-database",
+            en: "Databases & DevOps",
+            kh: "មូលដ្ឋានទិន្នន័យ និង DevOps",
+            desc_en: "Data storage, caching, version control & deployment",
+            desc_kh: "ការផ្ទុកទិន្នន័យ Cache Git និងការដាក់ឱ្យដំណើរការ",
+        },
+    ];
+
     function renderSkills(skills = []) {
         const skillsBox = $("#skillsContainer");
         if (!skillsBox || !Array.isArray(skills)) return;
 
-        const filtered = activeSkillFilter === "all"
-            ? skills
-            : skills.filter(s => s.category === activeSkillFilter);
+        const groups = activeSkillFilter === "all"
+            ? skillCategories
+            : skillCategories.filter(c => c.key === activeSkillFilter);
 
-        skillsBox.innerHTML = filtered.map((s, i) => {
-            const pct = Math.max(0, Math.min(100, parseInt(s.level, 10) || 0));
-            const imgCls = s.invertDark ? ' class="invert-dark"' : "";
+        const countUnit = lang === "kh" ? "ជំនាញ" : "tools";
+
+        skillsBox.innerHTML = groups.map((cat, gIdx) => {
+            const items = skills.filter(s => s.category === cat.key);
+            if (!items.length) return "";
+            const title = lang === "kh" ? cat.kh : cat.en;
+            const subtitle = lang === "kh" ? cat.desc_kh : cat.desc_en;
+
             return `
-            <div class="skill-card reveal" style="--d:${(i % 4) * 0.06}s; --w:${pct / 100}">
-                <img src="${esc(s.icon)}" alt="${esc(s.name)}"${imgCls} loading="lazy">
-                <h3>${esc(s.name)}</h3>
-                <span class="level">${pct}%</span>
-                <div class="progress"><span class="progress-bar"></span></div>
-            </div>`;
+            <section class="tech-group reveal" style="--d:${gIdx * 0.08}s">
+                <header class="tech-group-head">
+                    <div class="tech-group-title">
+                        <span class="tech-group-icon"><i class="${cat.icon}" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>${esc(title)}</h3>
+                            <p>${esc(subtitle)}</p>
+                        </div>
+                    </div>
+                    <span class="tech-count">${items.length} ${countUnit}</span>
+                </header>
+                <div class="tech-items">
+                    ${items.map((s, i) => {
+                        const pct = Math.max(0, Math.min(100, parseInt(s.level, 10) || 0));
+                        const imgCls = s.invertDark ? ' class="invert-dark"' : "";
+                        return `
+                        <div class="tech-item reveal" style="--d:${(i % 6) * 0.04}s; --w:${pct / 100}">
+                            <div class="tech-icon">
+                                <img src="${esc(s.icon)}" alt="${esc(s.name)}"${imgCls} loading="lazy">
+                            </div>
+                            <div class="tech-info">
+                                <div class="tech-top">
+                                    <span class="tech-name">${esc(s.name)}</span>
+                                    <span class="tech-level">${pct}%</span>
+                                </div>
+                                <div class="tech-bar"><span class="tech-bar-fill"></span></div>
+                            </div>
+                        </div>`;
+                    }).join("")}
+                </div>
+            </section>`;
         }).join("");
 
         observeReveals(skillsBox);

@@ -71,8 +71,22 @@
     /* ---------- Typewriter ---------- */
     const typedEl = $("#typed");
     const roles = {
-        en: ["Full-Stack Developer", "UX/UI Designer", "Creative Thinker"],
-        kh: ["អ្នកអភិវឌ្ឍន៍ Full-Stack", "អ្នករចនា UX/UI", "អ្នកគិតច្នៃប្រឌិត"],
+        en: [
+            "Full-Stack Developer",
+            "UX/UI Designer",
+            "Building modern web & mobile apps",
+            "Designing clean & friendly interfaces",
+            "Khmer & English bilingual products",
+            "IT & Software Engineering student",
+        ],
+        kh: [
+            "អ្នកអភិវឌ្ឍន៍ Full-Stack",
+            "អ្នករចនា UX/UI",
+            "បង្កើតគេហទំព័រ និងកម្មវិធីទូរស័ព្ទទំនើប",
+            "រចនាចំណុចប្រទាក់ស្អាត និងងាយស្រួលប្រើ",
+            "ផលិតផលគាំទ្រភាសាខ្មែរ និងអង់គ្លេស",
+            "និស្សិត IT & Software Engineering",
+        ],
     };
     let typeTimer, rIdx = 0, cIdx = 0, deleting = false;
 
@@ -111,6 +125,7 @@
 
         paintThemeButton();
         restartType();
+        if (portfolioData) renderProjects(portfolioData.projects);
     }
     languageToggle.addEventListener("click", () => setLanguage(lang === "en" ? "kh" : "en"));
 
@@ -157,47 +172,95 @@
 
     /* ---------- Dynamic data (skills + projects) ---------- */
     const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    let portfolioData = null;
+    let activeSkillFilter = "all";
+
+    function renderSkills(skills = []) {
+        const skillsBox = $("#skillsContainer");
+        if (!skillsBox || !Array.isArray(skills)) return;
+
+        const filtered = activeSkillFilter === "all"
+            ? skills
+            : skills.filter(s => s.category === activeSkillFilter);
+
+        skillsBox.innerHTML = filtered.map((s, i) => {
+            const pct = Math.max(0, Math.min(100, parseInt(s.level, 10) || 0));
+            const imgCls = s.invertDark ? ' class="invert-dark"' : "";
+            return `
+            <div class="skill-card reveal" style="--d:${(i % 4) * 0.06}s; --w:${pct / 100}">
+                <img src="${esc(s.icon)}" alt="${esc(s.name)}"${imgCls} loading="lazy">
+                <h3>${esc(s.name)}</h3>
+                <span class="level">${pct}%</span>
+                <div class="progress"><span class="progress-bar"></span></div>
+            </div>`;
+        }).join("");
+
+        observeReveals(skillsBox);
+    }
+
+    function renderProjects(projects = []) {
+        const projectsBox = $("#projectsContainer");
+        if (!projectsBox || !Array.isArray(projects)) return;
+
+        const demoLabel = lang === "kh" ? "មើលសាកល្បង" : "Live Demo";
+        const codeLabel = "GitHub";
+
+        projectsBox.innerHTML = projects.map((p, i) => {
+            const tag = (lang === "kh" && p.tag_kh) ? p.tag_kh : p.tag;
+            const desc = (lang === "kh" && p.description_kh) ? p.description_kh : p.description;
+            const hasDemo = p.demo && p.demo !== "#";
+            const hasCode = p.github && p.github !== "#";
+            const iconCls = p.icon || "fa-solid fa-code";
+
+            const mediaHtml = p.image
+                ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">`
+                : `<div class="project-cover" aria-hidden="true">
+                        <i class="${esc(iconCls)}"></i>
+                        <span>${esc(p.title)}</span>
+                   </div>`;
+
+            return `
+            <article class="project-card reveal" style="--d:${(i % 3) * 0.08}s">
+                <div class="project-image">
+                    ${mediaHtml}
+                    <span class="project-tag">${esc(tag)}</span>
+                </div>
+                <div class="project-content">
+                    <h3>${esc(p.title)}</h3>
+                    <p>${esc(desc)}</p>
+                    <div class="tech-stack">${(p.tech || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+                    <div class="project-buttons">
+                        ${hasDemo ? `<a href="${esc(p.demo)}" class="btn-demo" target="_blank" rel="noopener">${demoLabel}</a>` : ""}
+                        ${hasCode ? `<a href="${esc(p.github)}" class="btn-code" target="_blank" rel="noopener">${codeLabel}</a>` : ""}
+                    </div>
+                </div>
+            </article>`;
+        }).join("");
+
+        observeReveals(projectsBox);
+    }
+
+    const skillsFilter = $("#skillsFilter");
+    if (skillsFilter) {
+        skillsFilter.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-filter]");
+            if (!btn) return;
+            activeSkillFilter = btn.dataset.filter;
+            $$("[data-filter]", skillsFilter).forEach(b => b.classList.toggle("active", b === btn));
+            if (portfolioData) renderSkills(portfolioData.skills);
+        });
+    }
 
     async function loadPortfolioData() {
-        const skillsBox = $("#skillsContainer");
         const projectsBox = $("#projectsContainer");
 
         try {
             const res = await fetch("./data.json");
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
+            portfolioData = await res.json();
 
-            if (skillsBox && Array.isArray(data.skills)) {
-                skillsBox.innerHTML = data.skills.map((s, i) => {
-                    const pct = Math.max(0, Math.min(100, parseInt(s.level, 10) || 0));
-                    return `
-                    <div class="skill-card reveal" style="--d:${(i % 4) * 0.08}s; --w:${pct / 100}">
-                        <img src="${esc(s.icon)}" alt="${esc(s.name)}" loading="lazy">
-                        <h3>${esc(s.name)}</h3>
-                        <span class="level">${pct}%</span>
-                        <div class="progress"><span class="progress-bar"></span></div>
-                    </div>`;
-                }).join("");
-            }
-
-            if (projectsBox && Array.isArray(data.projects)) {
-                projectsBox.innerHTML = data.projects.map((p, i) => `
-                    <article class="project-card reveal" style="--d:${(i % 3) * 0.1}s">
-                        <div class="project-image">
-                            <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">
-                            <span class="project-tag">${esc(p.tag)}</span>
-                        </div>
-                        <div class="project-content">
-                            <h3>${esc(p.title)}</h3>
-                            <p>${esc(p.description)}</p>
-                            <div class="tech-stack">${(p.tech || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
-                            <div class="project-buttons">
-                                <a href="${esc(p.demo)}" class="btn-demo" target="_blank" rel="noopener">Live Demo</a>
-                                <a href="${esc(p.github)}" class="btn-code" target="_blank" rel="noopener">GitHub</a>
-                            </div>
-                        </div>
-                    </article>`).join("");
-            }
+            renderSkills(portfolioData.skills);
+            renderProjects(portfolioData.projects);
         } catch (err) {
             console.error("Error loading data.json:", err);
             if (projectsBox && !projectsBox.children.length) {
